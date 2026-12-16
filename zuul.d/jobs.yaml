@@ -74,6 +74,12 @@
       kube_vip_interface: "{{ ansible_facts['default_ipv4'].interface }}"
       kube_vip_address: 172.17.0.100
       kubernetes_hostname: "{{ ansible_facts['default_ipv4'].address }}"
+      # Single-node Molecule jobs run the full control plane plus Tempest on one
+      # host and exceed kubelet's default 110-pod limit; 200 still fits within
+      # Cilium's /24 per-node pod CIDR.
+      kubernetes_kubeadm_extra_args:
+        kubelet:
+          max-pods: "200"
       cilium_helm_values:
         operator:
           replicas: 1
