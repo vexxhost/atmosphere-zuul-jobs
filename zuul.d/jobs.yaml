@@ -136,10 +136,16 @@
         pod:
           replicas:
             api: 1
+          autoscaling:
+            api:
+              minReplicas: 1
       barbican_helm_values:
         pod:
           replicas:
             api: 1
+          autoscaling:
+            api:
+              minReplicas: 1
       rook_ceph_cluster_radosgw_spec:
         metadataPool:
           failureDomain: osd
@@ -157,6 +163,9 @@
         pod:
           replicas:
             api: 1
+          autoscaling:
+            api:
+              minReplicas: 1
       glance_images:
         - name: cirros
           url: http://download.cirros-cloud.net/0.6.2/cirros-0.6.2-x86_64-disk.img
@@ -169,6 +178,11 @@
           replicas:
             api: 1
             conductor: 1
+          autoscaling:
+            api:
+              minReplicas: 1
+            conductor:
+              minReplicas: 1
       senlin_helm_values:
         pod:
           replicas:
@@ -191,6 +205,11 @@
           replicas:
             api: 1
             scheduler: 1
+          autoscaling:
+            api:
+              minReplicas: 1
+            scheduler:
+              minReplicas: 1
       placement_helm_values:
         conf:
           placement_api_uwsgi:
@@ -199,6 +218,9 @@
         pod:
           replicas:
             api: 1
+          autoscaling:
+            api:
+              minReplicas: 1
       ovn_helm_values:
         conf:
           auto_bridge_add:
@@ -210,6 +232,8 @@
             ovn_northd: 1
       coredns_helm_values:
         replicaCount: 1
+        hpa:
+          minReplicas: 1
       nova_helm_values:
         conf:
           nova:
@@ -228,6 +252,17 @@
             scheduler: 1
             novncproxy: 1
             spiceproxy: 1
+          autoscaling:
+            api_metadata:
+              minReplicas: 1
+            osapi:
+              minReplicas: 1
+            conductor:
+              minReplicas: 1
+            scheduler:
+              minReplicas: 1
+            novncproxy:
+              minReplicas: 1
       neutron_helm_values:
         conf:
           neutron:
@@ -239,6 +274,11 @@
           replicas:
             server: 1
             rpc_server: 1
+          autoscaling:
+            server:
+              minReplicas: 1
+            rpc_server:
+              minReplicas: 1
       heat_helm_values:
         conf:
           heat:
@@ -256,6 +296,13 @@
             cfn: 1
             cloudwatch: 1
             engine: 1
+          autoscaling:
+            api:
+              minReplicas: 1
+            cfn:
+              minReplicas: 1
+            engine:
+              minReplicas: 1
       octavia_helm_values:
         conf:
           octavia:
@@ -269,6 +316,9 @@
             api: 1
             worker: 1
             housekeeping: 1
+          autoscaling:
+            api:
+              minReplicas: 1
       magnum_helm_values:
         conf:
           magnum:
@@ -280,6 +330,11 @@
           replicas:
             api: 1
             conductor: 1
+          autoscaling:
+            api:
+              minReplicas: 1
+            conductor:
+              minReplicas: 1
       magnum_image_disk_format: qcow2
       magnum_images: "[ {{ _magnum_images[-1] }} ]"
       manila_helm_values:
@@ -291,10 +346,18 @@
           replicas:
             api: 1
             scheduler: 1
+          autoscaling:
+            api:
+              minReplicas: 1
+            scheduler:
+              minReplicas: 1
       horizon_helm_values:
         pod:
           replicas:
             server: 1
+          autoscaling:
+            server:
+              minReplicas: 1
 
 - job:
     name: atmosphere-molecule-aio-openvswitch
@@ -328,6 +391,9 @@
         pod:
           replicas:
             api: 1
+          autoscaling:
+            api:
+              minReplicas: 1
       ingress_nginx_helm_values:
         controller:
           config:
