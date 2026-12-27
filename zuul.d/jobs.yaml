@@ -128,9 +128,8 @@
       dummy ONTAP TridentBackendConfig creation without requiring a live
       ONTAP array.
 
-      Enable the concrete release job per branch in vexxhost/atmosphere
-      ``.zuul.yaml`` (with ``dependencies: [atmosphere-release-manifest]``)
-      on branches that support Trident in ``molecule/csi/``.
+      Included in ``atmosphere-molecule-ubuntu-noble-jobs`` and excluded from
+      ``stable/zed`` through ``stable/2025.1`` via ``branches:``.
     # NOTE: Zuul does not inherit job.branches from parents, so share this
     #       RE2-compatible negation matcher with the concrete child job.
     branches: &atmosphere_trident_branches
