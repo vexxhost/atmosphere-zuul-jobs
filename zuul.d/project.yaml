@@ -1,7 +1,25 @@
+- job:
+    name: atmosphere-zuul-jobs-pre-commit
+    description: |
+      Run pre-commit checks (including ansible-lint --offline) for
+      vexxhost/atmosphere-zuul-jobs using Zuul sibling checkouts for
+      requirements.yml collections so no requests go to galaxy.ansible.com.
+    nodeset: atmosphere-ubuntu-noble-single-node
+    pre-run: playbooks/pre-commit/pre.yaml
+    run: playbooks/pre-commit/run.yaml
+    required-projects:
+      - ansible-collections/community.general
+    vars:
+      pre_commit_galaxy_command:
+        - uvx
+        - --from
+        - ansible-core
+        - ansible-galaxy
+
 - project:
     check:
       jobs:
-        - pre-commit
+        - atmosphere-zuul-jobs-pre-commit
     gate:
       jobs:
-        - pre-commit
+        - atmosphere-zuul-jobs-pre-commit
