@@ -1,4 +1,27 @@
 - job:
+    name: atmosphere-pre-commit
+    description: |
+      Run pre-commit checks (including ansible-lint) for vexxhost/atmosphere
+      using Zuul sibling checkouts for all Galaxy collection dependencies so
+      no requests are made to galaxy.ansible.com.
+    nodeset: atmosphere-ubuntu-noble-single-node
+    pre-run: playbooks/pre-commit/pre.yaml
+    run: playbooks/pre-commit/run.yaml
+    required-projects: &atmosphere_collection_projects
+      - ansible-collections/ansible.netcommon
+      - ansible-collections/ansible.posix
+      - ansible-collections/ansible.utils
+      - ansible-collections/community.crypto
+      - ansible-collections/community.general
+      - ansible-collections/community.mysql
+      - ansible-collections/kubernetes.core
+      - openstack/ansible-collections-openstack
+      - vexxhost/ansible-collection-ceph
+      - vexxhost/ansible-collection-containers
+      - vexxhost/ansible-collection-kubernetes
+      - vexxhost/atmosphere.common
+
+- job:
     name: atmosphere-release-manifest
     description: |
       Generate the release manifest for the change under test once per
@@ -29,19 +52,7 @@
       - ^releasenotes/.*$
       - ^renovate\.json$
       - ^\.pre-commit-config.yaml$
-    required-projects:
-      - ansible-collections/ansible.netcommon
-      - ansible-collections/ansible.posix
-      - ansible-collections/ansible.utils
-      - ansible-collections/community.crypto
-      - ansible-collections/community.general
-      - ansible-collections/community.mysql
-      - ansible-collections/kubernetes.core
-      - openstack/ansible-collections-openstack
-      - vexxhost/ansible-collection-ceph
-      - vexxhost/ansible-collection-containers
-      - vexxhost/ansible-collection-kubernetes
-      - vexxhost/atmosphere.common
+    required-projects: *atmosphere_collection_projects
     roles:
       - zuul: opendev.org/openstack/openstack-helm
     vars:

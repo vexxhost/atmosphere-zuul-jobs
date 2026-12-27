@@ -1,10 +1,11 @@
 # NOTE: Each Atmosphere branch lists the template for every Ubuntu release it
-#       supports. The release manifest job is shared, so a branch that uses
-#       both templates still builds a single manifest per buildset.
+#       supports. The release manifest and pre-commit jobs are shared, so a
+#       branch that uses both templates still runs each job once per buildset.
 - project-template:
     name: atmosphere-molecule-ubuntu-jammy-jobs
     check:
       jobs: &atmosphere_molecule_ubuntu_jammy_jobs
+        - atmosphere-pre-commit
         - atmosphere-release-manifest
         - atmosphere-molecule-ubuntu-jammy-aio-openvswitch:
             dependencies: [atmosphere-release-manifest]
@@ -23,6 +24,7 @@
     name: atmosphere-molecule-ubuntu-noble-jobs
     check:
       jobs: &atmosphere_molecule_ubuntu_noble_jobs
+        - atmosphere-pre-commit
         - atmosphere-release-manifest
         - atmosphere-molecule-ubuntu-noble-aio-openvswitch:
             dependencies: [atmosphere-release-manifest]
