@@ -34,6 +34,8 @@
             dependencies: [atmosphere-release-manifest]
         - atmosphere-molecule-ubuntu-noble-csi-rbd:
             dependencies: [atmosphere-release-manifest]
+        - atmosphere-molecule-ubuntu-noble-csi-trident:
+            dependencies: [atmosphere-release-manifest]
         - atmosphere-molecule-ubuntu-noble-keycloak:
             dependencies: [atmosphere-release-manifest]
     gate:
