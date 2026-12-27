@@ -131,6 +131,11 @@
       Enable the concrete release job per branch in vexxhost/atmosphere
       ``.zuul.yaml`` (with ``dependencies: [atmosphere-release-manifest]``)
       on branches that support Trident in ``molecule/csi/``.
+    # NOTE: Zuul does not inherit job.branches from parents, so share this
+    #       RE2-compatible negation matcher with the concrete child job.
+    branches: &atmosphere_trident_branches
+      regex: ^stable/(zed|2023\.1|2023\.2|2024\.1|2024\.2|2025\.1)$
+      negate: true
     files:
       - ^charts/patches/trident-operator/.*$
       - ^charts/trident-operator/.*$
@@ -582,6 +587,7 @@
     name: atmosphere-molecule-ubuntu-noble-csi-trident
     parent: atmosphere-molecule-csi-trident
     nodeset: atmosphere-ubuntu-noble-single-node
+    branches: *atmosphere_trident_branches
 
 - job:
     name: atmosphere-molecule-ubuntu-noble-keycloak
