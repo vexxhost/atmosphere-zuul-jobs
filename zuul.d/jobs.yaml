@@ -119,6 +119,36 @@
       csi_driver: rbd
 
 - job:
+    name: atmosphere-molecule-csi-trident
+    parent: atmosphere-molecule
+    abstract: true
+    description: |
+      Run the csi-trident Molecule scenario to verify Trident operator
+      deployment, pinned images, StorageClass parameters, and dummy ONTAP
+      TridentBackendConfig creation without requiring a live ONTAP array.
+
+      Enable the concrete release job per branch in vexxhost/atmosphere
+      ``.zuul.yaml`` (with ``dependencies: [atmosphere-release-manifest]``)
+      on branches that carry ``molecule/csi-trident/``.
+    files:
+      - ^charts/patches/trident-operator/.*$
+      - ^charts/trident-operator/.*$
+      - ^galaxy\.yml$
+      - ^molecule/csi-trident/.*$
+      - ^molecule/shared/.*$
+      - ^playbooks/csi\.yml$
+      - ^playbooks/kubernetes\.yml$
+      - ^plugins/.*$
+      - ^roles/csi/.*$
+      - ^roles/defaults/.*$
+      - ^roles/kubernetes/.*$
+      - ^roles/multipathd/.*$
+      - ^roles/trident_csi/.*$
+    vars:
+      molecule_scenario: csi-trident
+      csi_driver: trident
+
+- job:
     name: atmosphere-molecule-aio
     parent: atmosphere-molecule
     abstract: true
@@ -538,6 +568,11 @@
 - job:
     name: atmosphere-molecule-ubuntu-noble-csi-rbd
     parent: atmosphere-molecule-csi-rbd
+    nodeset: atmosphere-ubuntu-noble-single-node
+
+- job:
+    name: atmosphere-molecule-ubuntu-noble-csi-trident
+    parent: atmosphere-molecule-csi-trident
     nodeset: atmosphere-ubuntu-noble-single-node
 
 - job:
