@@ -24,8 +24,8 @@
         state: directory
         mode: "0755"
 
-    # NOTE: With ANSIBLE_LINT_NODEPS=1, ansible-lint skips installing the
-    #       project collection from disk, so link it into the collection path.
+    # NOTE: With --offline, ansible-lint skips installing the project
+    #       collection from disk, so link it into the collection path.
     - name: Link the Atmosphere checkout into the collection path
       ansible.builtin.file:
         src: "{{ (zuul.project.src_dir is match('^/')) | ternary(zuul.project.src_dir, ansible_user_dir ~ '/' ~ zuul.project.src_dir) }}"
