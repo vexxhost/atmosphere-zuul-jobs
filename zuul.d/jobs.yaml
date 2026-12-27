@@ -119,6 +119,49 @@
       csi_driver: rbd
 
 - job:
+    name: atmosphere-molecule-csi-trident
+    parent: atmosphere-molecule-csi
+    abstract: true
+    description: |
+      Run the csi Molecule scenario with ``csi_driver: trident`` to verify
+      Trident operator deployment, pinned images, StorageClass parameters, and
+      dummy ONTAP TridentBackendConfig creation without requiring a live
+      ONTAP array.
+
+      Enable the concrete release job per branch in vexxhost/atmosphere
+      ``.zuul.yaml`` (with ``dependencies: [atmosphere-release-manifest]``)
+      on branches that support Trident in ``molecule/csi/``.
+    # NOTE: Zuul does not inherit job.branches from parents, so share this
+    #       RE2-compatible negation matcher with the concrete child job.
+    branches: &atmosphere_trident_branches
+      regex: ^stable/(zed|2023\.1|2023\.2|2024\.1|2024\.2|2025\.1)$
+      negate: true
+    files:
+      - ^charts/patches/trident-operator/.*$
+      - ^charts/trident-operator/.*$
+      - ^galaxy\.yml$
+      - ^molecule/csi/.*$
+      - ^molecule/shared/.*$
+      - ^playbooks/csi\.yml$
+      - ^playbooks/kubernetes\.yml$
+      - ^plugins/.*$
+      - ^roles/csi/.*$
+      - ^roles/defaults/.*$
+      - ^roles/kubernetes/.*$
+      - ^roles/multipathd/.*$
+      - ^roles/trident_csi/.*$
+    vars:
+      csi_driver: trident
+      trident_csi_namespace: trident
+      trident_csi_storage_driver: ontap-nas
+      trident_csi_access_protocol: nfs
+      trident_csi_management_lif: 192.0.2.10
+      trident_csi_username: smoke-test
+      trident_csi_password: smoke-test
+      trident_csi_configure_san: false
+      trident_csi_wait_for_backend: false
+
+- job:
     name: atmosphere-molecule-aio
     parent: atmosphere-molecule
     abstract: true
@@ -539,6 +582,12 @@
     name: atmosphere-molecule-ubuntu-noble-csi-rbd
     parent: atmosphere-molecule-csi-rbd
     nodeset: atmosphere-ubuntu-noble-single-node
+
+- job:
+    name: atmosphere-molecule-ubuntu-noble-csi-trident
+    parent: atmosphere-molecule-csi-trident
+    nodeset: atmosphere-ubuntu-noble-single-node
+    branches: *atmosphere_trident_branches
 
 - job:
     name: atmosphere-molecule-ubuntu-noble-keycloak
