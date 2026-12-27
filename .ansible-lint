@@ -5,7 +5,6 @@
 mock_roles:
   - describe-kubernetes-objects
   - ensure-go
-  - setup-uv
   - gather-host-logs
   - gather-pod-logs
   - gather-prom-metrics

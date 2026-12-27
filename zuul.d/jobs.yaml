@@ -1,12 +1,11 @@
 - job:
-    name: atmosphere-pre-commit
+    name: atmosphere-ansible-lint
+    parent: ansible-lint
     description: |
-      Run pre-commit checks (including ansible-lint) for vexxhost/atmosphere
-      using Zuul sibling checkouts for all Galaxy collection dependencies so
-      no requests are made to galaxy.ansible.com.
+      Run ansible-lint offline for vexxhost/atmosphere using Zuul sibling
+      checkouts for all Galaxy collection dependencies so no requests are
+      made to galaxy.ansible.com.
     nodeset: atmosphere-ubuntu-noble-single-node
-    pre-run: playbooks/pre-commit/pre.yaml
-    run: playbooks/pre-commit/run.yaml
     required-projects: &atmosphere_collection_projects
       - ansible-collections/ansible.netcommon
       - ansible-collections/ansible.posix
