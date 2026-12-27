@@ -4,9 +4,3 @@ repos:
     hooks:
       - id: end-of-file-fixer
       - id: trailing-whitespace
-
-  - repo: https://github.com/ansible/ansible-lint.git
-    rev: v26.10.1
-    hooks:
-      - id: ansible-lint
-        files: \.(yaml|yml)$

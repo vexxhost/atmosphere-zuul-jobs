@@ -1,7 +1,18 @@
+- job:
+    name: atmosphere-zuul-jobs-ansible-lint
+    parent: ansible-lint
+    description: |
+      Run ansible-lint offline for vexxhost/atmosphere-zuul-jobs using Zuul
+      sibling checkouts for requirements.yml collections so no requests are
+      made to galaxy.ansible.com.
+    nodeset: atmosphere-ubuntu-noble-single-node
+    required-projects:
+      - ansible-collections/community.general
+
 - project:
     check:
-      jobs:
+      jobs: &project_jobs
         - pre-commit
+        - atmosphere-zuul-jobs-ansible-lint
     gate:
-      jobs:
-        - pre-commit
+      jobs: *project_jobs
